@@ -66,4 +66,5 @@ Dockerfile
 deploy.*
 .dockerignore
 ^CRAN-SUBMISSION$
+^cran-comments\.md$
 ^pkgdown$

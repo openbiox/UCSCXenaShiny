@@ -10,6 +10,14 @@ test_that("the footer does not load an external visit tracker", {
 
 test_that("MSigDB collections without subcategories omit the argument", {
   appdata_env = new.env(parent = asNamespace("UCSCXenaShiny"))
+  identifier_types = c(
+    "Gene", "Protein", "Transcript", "miRNA", "Purity", "Stem", "TMB", "MSI", "GI",
+    "CIB", "CIB.ABS", "EPIC", "MCP", "Quant", "TIMER", "XCELL", "HM", "KEGG", "IOBR",
+    "Clinical", "Promoter", "Fusion", "Muta"
+  )
+  appdata_env$load_data = function(name) {
+    data.frame(L2 = identifier_types, L3 = paste0(identifier_types, "_id"))
+  }
   appdata_env$msigdbr = function(species, category, subcategory = NULL) {
     expect_null(subcategory)
     data.frame(gs_name = "HALLMARK_ADIPOGENESIS", gene_symbol = "TP53")
