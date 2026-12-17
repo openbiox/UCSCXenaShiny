@@ -1,30 +1,32 @@
 # Changelog
 
-## UCSCXenaShiny (development version)
+## UCSCXenaShiny 2.3.0
 
-- Removed the obsolete footer visit tracker and fixed the MSigDB
-  collection error for Hallmark and C1
-  ([\#387](https://github.com/openbiox/UCSCXenaShiny/issues/387)).
-- Hardened Daily Gene sampling and comparison handling, corrected the
-  expression unit label, and fixed genomic signature queries.
-
-## UCSCXenaShiny 2.2.2
+### New Features
 
 - Added comprehensive gene and pathway cross-omics analysis for PCAWG
   and CCLE.
-- Standardized cross-omics visualization with TCGA standards (dynamic
-  layouts, professional palettes).
-- Implemented flexible identifier selection (Transcript, CpG, Promoter,
+- Added flexible identifier selection (Transcript, CpG, Promoter,
   Antibody) in all cross-omics modules.
-- Added explicit ‘Overall’ median toggle to cross-omics analysis.
-- Resolved all dimension mismatch and logic errors in PCAWG/CCLE data
-  joining.
-- Optimized remote data fetching with batch support and automatic retry
-  logic.
+- Added an explicit ‘Overall’ median toggle to cross-omics analysis.
 - Updated
   [`query_pancan_value()`](https://openbiox.github.io/UCSCXenaShiny/reference/query_pancan_value.md)
-  to support PCAWG mutation and improved robustness.
+  to support PCAWG mutation.
+
+### Improvements
+
+- Standardized cross-omics visualization with TCGA standards, including
+  dynamic layouts and professional palettes.
+- Resolved dimension mismatches and logic errors in PCAWG/CCLE data
+  joining.
 - Fixed Specimen-to-Donor ID mapping for PCAWG mutation joins.
+- Optimized remote data fetching with batch support and automatic retry
+  logic.
+- Removed the obsolete footer visit tracker and fixed MSigDB collection
+  handling for Hallmark, C1, and other collections without subcategories
+  ([\#387](https://github.com/openbiox/UCSCXenaShiny/issues/387)).
+- Hardened Daily Gene sampling and comparison handling, corrected the
+  expression unit label, and fixed genomic signature queries.
 
 ## UCSCXenaShiny 2.2.1
 
