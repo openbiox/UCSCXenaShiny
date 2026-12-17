@@ -2,6 +2,12 @@
 
 ## UCSCXenaShiny (development version)
 
+- Removed the obsolete footer visit tracker and fixed the MSigDB
+  collection error for Hallmark and C1
+  ([\#387](https://github.com/openbiox/UCSCXenaShiny/issues/387)).
+- Hardened Daily Gene sampling and comparison handling, corrected the
+  expression unit label, and fixed genomic signature queries.
+
 ## UCSCXenaShiny 2.2.2
 
 - Added comprehensive gene and pathway cross-omics analysis for PCAWG
