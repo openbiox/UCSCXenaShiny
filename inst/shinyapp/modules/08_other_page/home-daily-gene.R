@@ -45,7 +45,8 @@ server.home_daily_gene <- function(input, output, session) {
     } else {
       as.integer(Sys.time())
     }
-    withr::with_seed(seed, sample(tcga_gene, size = 1))
+    set.seed(seed)
+    sample(tcga_gene, size = 1)
   })
 
   gene_data = reactive({
