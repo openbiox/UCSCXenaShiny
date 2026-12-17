@@ -310,6 +310,15 @@ msigdbr_types = msigdbr_types %>%
   dplyr::mutate(gs_subcat2 = dplyr::coalesce(gs_subcat,gs_cat)) %>%
   dplyr::mutate(gs_subcat_label = paste0(gs_cat, "--",gs_subcat2))
 
+.query_msigdbr <- function(category, subcategory) {
+  if (length(category) == 0) return(NULL)
+  if (is.na(subcategory)) {
+    msigdbr(species = "Homo sapiens", category = category)
+  } else {
+    msigdbr(species = "Homo sapiens", category = category,
+            subcategory = subcategory)
+  }
+}
 #   gs_cat   gs_subcat  gs_subcat2 gs_subcat_label
 # 1      H                       H            H--H
 # 2     C1                      C1          C1--C1

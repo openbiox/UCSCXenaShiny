@@ -9,12 +9,25 @@ test_that("the footer does not load an external visit tracker", {
 })
 
 test_that("MSigDB collections without subcategories omit the argument", {
-  source(system.file("shinyapp/utils_appdata.R", package = "UCSCXenaShiny"))
+  appdata_env = new.env(parent = asNamespace("UCSCXenaShiny"))
+  appdata_env$msigdbr = function(species, category, subcategory = NULL) {
+    expect_null(subcategory)
+    data.frame(gs_name = "HALLMARK_ADIPOGENESIS", gene_symbol = "TP53")
+  }
+  sys.source(system.file("shinyapp/utils_appdata.R", package = "UCSCXenaShiny"), envir = appdata_env)
+  msigdbr_types = appdata_env$msigdbr_types
 
   expect_true(is.na(msigdbr_types$gs_subcat[msigdbr_types$gs_cat == "H"]))
   expect_true(is.na(msigdbr_types$gs_subcat[msigdbr_types$gs_cat == "C1"]))
   expect_equal(msigdbr_types$gs_subcat2[msigdbr_types$gs_cat == "H"], "H")
   expect_equal(msigdbr_types$gs_subcat2[msigdbr_types$gs_cat == "C2" & msigdbr_types$gs_subcat == "CGP"], "CGP")
+
+  query_msigdbr = get(".query_msigdbr", envir = appdata_env)
+  result = query_msigdbr("H", NA_character_)
+
+  expect_s3_class(result, "data.frame")
+  expect_true("HALLMARK_ADIPOGENESIS" %in% result$gs_name)
+  expect_null(query_msigdbr(character(), NA_character_))
 })
 
 test_that("invalid signatures fail safely without fetching data", {

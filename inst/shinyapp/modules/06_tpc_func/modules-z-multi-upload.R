@@ -235,12 +235,7 @@ multi_upload_Server = function(input, output, session, database = "toil", #id_op
 	msigdbr_query = reactive({
 		category = msigdbr_types$gs_cat[msigdbr_types$gs_subcat_label==msigdbr_var$msigdbr_cat]
 		subcategory = msigdbr_types$gs_subcat[msigdbr_types$gs_subcat_label==msigdbr_var$msigdbr_cat]
-		if(length(category)!=0){
-			msigdbr_query = msigdbr(species = "Homo sapiens", 
-			                      category = category, 
-			                      subcategory = subcategory)
-			msigdbr_query
-		}
+		.query_msigdbr(category, subcategory)
 	})
 
 
