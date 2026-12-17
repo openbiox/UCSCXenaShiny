@@ -67,7 +67,8 @@ Suggests:
     survival,
     survminer,
     testthat (>= 2.0.1),
-    umap
+    umap,
+    withr
 VignetteBuilder: 
     knitr
 Encoding: UTF-8
