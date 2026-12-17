@@ -26,26 +26,25 @@
 query_molecule_value <- function(dataset, molecule, host = NULL) {
   has_signature <- grepl(" ", molecule)
   if (has_signature) {
-    fm <- parse(text = molecule)
-    ids <- all.vars(fm)
-    message("Querying multiple identifiers at the same time for genomic signature...")
-    message("IDs include ", paste(ids, collapse = ", "))
     tryCatch(
       {
+        fm <- parse(text = molecule)
+        ids <- all.vars(fm)
+        message("Querying multiple identifiers at the same time for genomic signature...")
+        message("IDs include ", paste(ids, collapse = ", "))
         values <- purrr::map(ids, ~ get_data(dataset, ., host = host))
         df <- as.data.frame(values %>% purrr::set_names(ids))
         colnames(df) <- ids
         sig_values <- eval(fm, envir = df)
         names(sig_values) <- rownames(df)
-        0L
+        if (length(sig_values) == 0) stop("The formula did not return any values.")
+        return(sig_values)
       },
       error = function(e) {
         warning("Query and evaluate failed, bad IDs or formula or data values.", immediate. = TRUE)
         return(NA)
       }
-    ) -> return_value
-    if (is.na(return_value)) sig_values <- NA
-    return(sig_values)
+    )
   } else {
     get_data(dataset, molecule, host = host)
   }

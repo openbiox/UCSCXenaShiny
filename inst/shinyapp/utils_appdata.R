@@ -299,15 +299,15 @@ msigdbr_types <- data.frame(
   gs_cat = c("H","C1", "C2", "C2", "C2", "C2", "C2", "C2", "C2", 
              "C3", "C3", "C3", "C3", "C4", "C4", "C5", "C5", 
              "C5", "C5", "C6", "C7", "C7", "C8"),
-  gs_subcat = c("","", "CGP", "CP", "CP:BIOCARTA", "CP:KEGG", 
+  gs_subcat = c(NA_character_,NA_character_, "CGP", "CP", "CP:BIOCARTA", "CP:KEGG",
                 "CP:PID", "CP:REACTOME", "CP:WIKIPATHWAYS", 
                 "MIR:MIRDB", "MIR:MIR_Legacy", "TFT:GTRD", 
                 "TFT:TFT_Legacy", "CGN", "CM", "GO:BP", 
-                "GO:CC", "GO:MF", "HPO", "", "IMMUNESIGDB", 
-                "VAX", "")
+                "GO:CC", "GO:MF", "HPO", NA_character_, "IMMUNESIGDB",
+                "VAX", NA_character_)
 )
 msigdbr_types = msigdbr_types %>% 
-  dplyr::mutate(gs_subcat2 = ifelse(gs_subcat=="",gs_cat,gs_subcat)) %>% 
+  dplyr::mutate(gs_subcat2 = dplyr::coalesce(gs_subcat,gs_cat)) %>%
   dplyr::mutate(gs_subcat_label = paste0(gs_cat, "--",gs_subcat2))
 
 #   gs_cat   gs_subcat  gs_subcat2 gs_subcat_label
