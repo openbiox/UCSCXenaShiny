@@ -113,7 +113,7 @@ if (require("gganatogram")) {
 }
 ```
 
-[Click to see the output](https://gitee.com/ShixiangWang/ImageCollection/raw/master/png/20210322130516.png)
+![Example anatomy visualization](20210322130516.png)
 
 ### Visualize Relationship between Gene Expression and Prognosis in the PANCAN Dataset
 

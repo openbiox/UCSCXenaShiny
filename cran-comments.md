@@ -5,14 +5,18 @@
 
 ## R CMD check results
 
-The package was checked with `R CMD check --no-manual --no-build-vignettes`.
-There were 0 errors, 2 warnings, and 1 note in the local worktree check.
+The package source was built with vignettes and checked with
+`R CMD check --no-manual --as-cran` on macOS 27.2.1, R 4.5.2, aarch64.
+There were 0 errors and 0 warnings.
 
-* The 2 warnings concern the existing `api.Rmd` vignette because vignette
-  outputs were not built in this local check. CI builds the vignettes before
-  checking the package.
-* The 1 note concerns the `.git` directory included by checking inside a Git
-  worktree; it does not apply to the source package submitted to CRAN.
+* The incoming URL check reported HTTP 403 responses from `orcid.org` for
+  author ORCID URLs. These identifiers are included as author metadata.
+* CI on Linux and macOS runs `R CMD check` with the vignettes built.
+
+The Windows incoming pre-test tested an earlier source package and still
+contained the network-dependent test. That test now uses local identifier
+fixtures. The vignette image that caused an incoming URL note is bundled
+locally, and `.git` is explicitly excluded from the source package.
 
 ## Submission notes
 

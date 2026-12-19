@@ -67,4 +67,9 @@ deploy.*
 .dockerignore
 ^CRAN-SUBMISSION$
 ^cran-comments\.md$
+^\.git$
+^\.playwright-mcp$
+^\.DS_Store$
+^\.Rhistory$
+^Rplots\.pdf$
 ^pkgdown$
